@@ -39,6 +39,9 @@ try {
             <a href="<?php echo attr($base . '/missing_documentation.php'); ?>"><?php echo xlt('Missing Documentation'); ?></a>
         </li>
         <li>
+            <a href="<?php echo attr($base . '/case_log.php'); ?>"><?php echo xlt('Case log'); ?></a>
+        </li>
+        <li>
             <a href="<?php echo attr($base . '/cosign.php'); ?>"><?php echo xlt('Cosign Notes'); ?></a>
         </li>
         <li>

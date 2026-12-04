@@ -3,7 +3,7 @@
 Staff-wide **Task Manager** for OpenEMR (providers, front desk, billing, supervisors): open work queues for chart completeness (insurance plan type, dates, referral/prior-auth visits), missing documentation/coding, review status, and bulk eSign.
 
 **Module Manager name:** JSE Task Manager  
-**Package version:** 1.2.0 (`version.php`)  
+**Package version:** 1.3.0 (`version.php`)  
 **Install directory:** `oe-provider-dashboard` (unchanged for upgrade compatibility)  
 **Namespace:** `Juggernaut\ProviderDashboard\Module`  
 **Author:** Sherwin Gaddis  
@@ -51,7 +51,8 @@ This module uses OpenEMR 8.x-friendly patterns where available:
 - **Click status** — toggles review status via AJAX
 - **eSign All** — password-as-signature bulk sign for unsigned encounter forms
 - **Jump to encounter** — opens patient demographics with encounter context
-- **Sidebar** — My Tasks, Team board, Missing Documentation, Cosign Notes, Portal Messaging
+- **Sidebar** — My Tasks, Team board, Missing Documentation, Case log, Cosign Notes, Portal Messaging
+- **Case log** — procedure case documentation report: acting provider, dates of service, procedure code + description, facility; HTML + CSV export
 - **Chart completeness tasks** — missing primary insurance, plan name, plan type (HMO/PPO), insurance dates, prior-auth/referral visits and units; auto-assigned to the user who creates/updates the patient; auto-closes when data is fixed
 - **Team board** — manager view of open/overdue tasks by assignee
 - **Nightly scan** — `TaskManagerCompleteness` background service
@@ -145,6 +146,16 @@ Menu item uses `patients/demo` so front desk sees it; page gate is the full set 
 
 Supervisors automatically see encounters for assigned providers (`users.supervisor_id`).
 
+### Case log
+
+1. Open **Case log** from the sidebar.
+2. Set date range (defaults to month-to-date), optional facility, acting provider, and patient.
+3. Click **Search** to list active procedure charges (code + description, not CPT alone).
+4. Use **Print** or **CSV Export** for case packets.
+5. Click an encounter number to open that patient chart.
+
+Acting provider is the billing-line provider when set, otherwise the encounter provider. Coding/billing/admin users can view all providers; others are limited to self and supervisees.
+
 ### Cosign Notes
 
 Sidebar placeholder for future cosign workflow.
@@ -160,6 +171,7 @@ Sidebar action loads the portal messaging frame in the main UI (same idea as the
 - Completeness due date default: **+1 day** from task create (`CompletenessTaskService`).
 - Completeness nightly window: recent open-task patients + insurance/registration activity (`syncRecentPatients`).
 - Missing-documentation date window is fixed at **6 months** in `DashboardData`. Change there if you need a different range.
+- Case log default date window is **month-to-date** (`CaseLogService::defaultDateRange`).
 - Status UI values map from `forms.review_status` (`NULL`/`0` = Not Ready, `1` = Ready / In Progress when feedback exists).
 - eSign uses core `ESign\Form_Factory` and locks signatures like the native eSign flow.
 
@@ -175,7 +187,7 @@ oe-provider-dashboard/
 │   └── CHART_COMPLETENESS.md       # completeness tasks guide
 ├── composer.json
 ├── info.txt
-├── version.php                    # 1.2.0 / v_database 3
+├── version.php                    # 1.3.0 / v_database 3
 ├── table.sql
 ├── sql/
 │   ├── 1_0_0-to-1_1_0_upgrade.sql # Task Manager branding tab
@@ -188,6 +200,8 @@ oe-provider-dashboard/
 │   ├── index.php                  # My Tasks (completeness default)
 │   ├── team.php                   # manager team board
 │   ├── missing_documentation.php  # encounter doc/coding queue
+│   ├── case_log.php               # procedure case log report
+│   ├── case_log_export.php        # case log CSV endpoint
 │   ├── sync_patient.php           # completeness resync API
 │   ├── statuschange.php           # AJAX review status
 │   ├── signAll.php                # AJAX bulk eSign
@@ -198,11 +212,13 @@ oe-provider-dashboard/
 ├── src/
 │   ├── Bootstrap.php              # menu + patient create/update hooks
 │   ├── Exception/
+│   ├── Service/CaseLog/           # case log repository + service
 │   ├── Service/Completeness/      # rules + task service
 │   └── Controllers/
 │       ├── DashboardData.php
 │       ├── DocumentStatus.php
 │       └── SupervisorFeedback.php
+├── tests/Unit/CaseLog/
 ├── tests/Unit/Completeness/
 ├── resources/                     # header, menu, footer partials
 ├── css/
