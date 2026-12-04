@@ -51,7 +51,7 @@ This module uses OpenEMR 8.x-friendly patterns where available:
 - **Click status** — toggles review status via AJAX
 - **eSign All** — password-as-signature bulk sign for unsigned encounter forms
 - **Jump to encounter** — opens patient demographics with encounter context
-- **Sidebar** — My Tasks, Team board, Missing Documentation, Case log, Cosign Notes, Portal Messaging
+- **Sidebar** — My Tasks, Team board, Missing Documentation, Case log
 - **Case log** — procedure case documentation report: acting provider, dates of service, procedure code + description, facility; HTML + CSV export
 - **Chart completeness tasks** — missing primary insurance, plan name, plan type (HMO/PPO), insurance dates, prior-auth/referral visits and units; auto-assigned to the user who creates/updates the patient; auto-closes when data is fixed
 - **Team board** — manager view of open/overdue tasks by assignee
@@ -156,13 +156,7 @@ Supervisors automatically see encounters for assigned providers (`users.supervis
 
 Acting provider is the billing-line provider when set, otherwise the encounter provider. Coding/billing/admin users can view all providers; others are limited to self and supervisees.
 
-### Cosign Notes
 
-Sidebar placeholder for future cosign workflow.
-
-### Portal Messaging
-
-Sidebar action loads the portal messaging frame in the main UI (same idea as the classic dashboard).
 
 ---
 
@@ -205,8 +199,6 @@ oe-provider-dashboard/
 │   ├── sync_patient.php           # completeness resync API
 │   ├── statuschange.php           # AJAX review status
 │   ├── signAll.php                # AJAX bulk eSign
-│   ├── cosign.php
-│   └── portal_messages.php
 ├── scripts/
 │   └── completeness_background.php
 ├── src/

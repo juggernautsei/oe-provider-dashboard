@@ -9,7 +9,6 @@
 
 $ctx = provider_dashboard_context();
 $base = rtrim($ctx['moduleWebPath'], '/') . '/public';
-$webroot = $ctx['webroot'];
 
 $openCount = 0;
 try {
@@ -40,11 +39,5 @@ try {
         </li>
         <li>
             <a href="<?php echo attr($base . '/case_log.php'); ?>"><?php echo xlt('Case log'); ?></a>
-        </li>
-        <li>
-            <a href="<?php echo attr($base . '/cosign.php'); ?>"><?php echo xlt('Cosign Notes'); ?></a>
-        </li>
-        <li>
-            <a href="#" onclick="top.restoreSession(); top.left_nav.loadFrame('1', 'pmc', '<?php echo attr($webroot); ?>/portal/messaging/messages.php'); return false;"><?php echo xlt('Portal Messaging'); ?></a>
         </li>
     </ul>
